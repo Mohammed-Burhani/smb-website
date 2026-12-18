@@ -22,6 +22,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Google tag (GTM-5DDZXMC2) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5DDZXMC2"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         {/* Marketing Manager Tracking Code */}
         <Script
           id="marketing-manager-tracking"
