@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import HighlightsSection from "./components/HighlightsSection";
 import AboutSection from "./components/AboutSection";
 import ProductsSection from "./components/ProductsSection";
 import CommitmentSection from "./components/CommitmentSection";
@@ -12,6 +13,7 @@ export default function Home() {
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
+      <HighlightsSection />
       <AboutSection />
       <ProductsSection />
       <CommitmentSection />
