@@ -1,96 +1,64 @@
+import { ArrowRight, Phone } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import { H1 } from "./Typography";
 
 export default function HeroSection() {
-  const features = [
-    {
-      icon: "/home/icons/in-house.svg",
-      title: "In-House Manufacturing",
-      description: "Precision manufacturing with controlled quality standards.",
-    },
-    {
-      icon: "/home/icons/quality-assured.svg",
-      title: "Quality Assured",
-      description: "Durable materials and reliable finishing.",
-    },
-    {
-      icon: "/home/icons/timely-supply.svg",
-      title: "Timely Supply",
-      description: "Efficient dispatch across Chennai & nearby regions.",
-    },
-    {
-      icon: "/home/icons/trusted-partnerships.svg",
-      title: "Trusted Partnerships",
-      description: "Reliable supplier for contractors & industrial buyers.",
-    },
-  ];
-
   return (
-    <section className="relative w-full">
-      {/* Hero Background with Video */}
-      <div className="relative w-full h-[600px]">
-        {/* Background Video */}
-        <div className="absolute inset-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src="/videos/video-1.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-black/40" />
-        </div>
-        
-        {/* Hero Content */}
-        <div className="relative h-full px-8 lg:px-16 flex items-center w-full">
-          <div className="w-full 2xl:max-w-6xl space-y-6">
-            <H1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-white">
-              EXCLUSIVE CUSTOM-MADE SEAMLESS CS / SS ELBOWS & FITTINGS
-            </H1>
-            
-            <p className="text-lg lg:text-xl font-semibold text-white">
-              Trusted Manufacturer & Supplier in Chennai for Industrial Applications
-            </p>
-
-            <Link
-              href="/contact"
-              className="inline-block px-8 py-3.5 text-white text-base font-semibold rounded-md transition-colors"
-              style={{ backgroundColor: '#151C50' }}
-            >
-              Get a Quote
-            </Link>
-          </div>
-        </div>
+    <section
+      aria-labelledby="home-hero-title"
+      className="relative isolate flex min-h-[36rem] w-full items-center overflow-hidden bg-[#151C50] sm:min-h-[38rem] lg:min-h-[39rem]"
+    >
+      {/* Keep the existing video, with a still image for reduced motion and loading. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[url('/home/banner.png')] bg-cover bg-center"
+      >
+        <video
+          aria-hidden="true"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/home/banner.png"
+          className="h-full w-full object-cover motion-reduce:hidden"
+        >
+          <source src="/videos/video-1.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-linear-to-r from-[#101633]/95 via-[#101633]/85 to-[#101633]/55 lg:via-[#101633]/75 lg:to-[#101633]/20" />
       </div>
 
-      {/* Feature Cards - Overlapping the hero section */}
-      <div className="relative -mt-12 px-8 lg:px-16 pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow"
+      <div className="mx-auto w-full max-w-[1600px] px-6 pb-28 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:px-16">
+        <div className="max-w-[52rem]">
+          <h1
+            id="home-hero-title"
+            className="max-w-[48rem] text-[clamp(2.35rem,5vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.035em] text-white"
+          >
+            Pipe Fittings Manufacturer &amp; Supplier in Chennai
+          </h1>
+
+          <p className="mt-6 max-w-[43rem] text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl">
+            SMB Fitting Industry manufactures and supplies seamless pipe elbows, tees, reducers,
+            steel pipes, structural sections and custom fabricated components for industrial buyers.
+            Send us your sizes, material and quantity, and our Tondiarpet team will take up your
+            requirement.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-13 items-center justify-center gap-3 rounded-md bg-white px-6 py-3.5 font-semibold text-[#151C50] shadow-sm transition-colors hover:bg-[#E9EDF7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <div className="mb-4 flex justify-center" style={{ color: '#151C50' }}>
-                <Image 
-                  src={feature.icon}
-                  alt={feature.title}
-                  width={64}
-                  height={64}
-                  className="w-16 h-16"
-                />
-              </div>
-              <h3 className="text-lg font-bold mb-3 text-center" style={{ color: '#151C50' }}>
-                {feature.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-center" style={{ color: '#2E3887' }}>
-                {feature.description}
-              </p>
-            </div>
-          ))}
+              Request a Quote
+              <ArrowRight aria-hidden="true" className="h-5 w-5" />
+            </Link>
+            <a
+              href="tel:+919940485711"
+              aria-label="Contact our team by phone"
+              className="inline-flex min-h-13 items-center justify-center gap-3 rounded-md border border-white/70 bg-white/5 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <Phone aria-hidden="true" className="h-5 w-5" />
+              Contact Our Team
+            </a>
+          </div>
         </div>
       </div>
     </section>
