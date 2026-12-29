@@ -1,76 +1,63 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import SectionTitle from "./SectionTitle";
-import { Body } from "./Typography";
-import type { SanityProductListItem } from "../lib/types";
-import { urlFor } from "../lib/sanity";
+import { hubCategories } from "../lib/productsHubContent";
 
-interface Props {
-  products: SanityProductListItem[];
-}
-
-export default function ProductListingSection({ products }: Props) {
+export default function ProductListingSection() {
   return (
-    <section className="w-full bg-white py-20">
-      <div className="px-8 lg:px-16">
-        {/* Header */}
-        <div className="text-center mb-12 space-y-4">
-          <SectionTitle
-            outlinedText="INDUSTRIAL STEEL FITTINGS"
-            solidText="FOR RELIABLE PERFORMANCE"
-            align="center"
-          />
-          <div className="max-w-3xl mx-auto space-y-3">
-            <Body className="text-gray-600">
-              SMB Fitting Industry manufactures and supplies high-quality mild steel pipe fittings
-              and structural steel components used in industrial infrastructure.
-            </Body>
-            <Body className="text-gray-600">
-              Our products are designed to provide durability, dimensional accuracy, and seamless
-              performance in demanding environments. From elbows and pipe fittings to structural steel
-              sections, we ensure reliable supply for industrial requirements.
-            </Body>
+      <section aria-labelledby="product-range-title" className="w-full bg-[#F0F4FC] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-[1600px] px-6 sm:px-8 lg:px-16">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 id="product-range-title" className="text-[clamp(2rem,3.2vw,3rem)] font-bold leading-[1.16] tracking-[-0.025em] text-[#151C50]">
+              Our Product Range
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Whether you are sourcing parts for a pipeline or sections for a framework, start with the category that matches your requirement. All four categories are manufactured in-house in Carbon Steel and Stainless Steel.
+            </p>
           </div>
+          <h2 id="product-categories-title" className="mx-auto mt-8 max-w-4xl text-center text-xl font-bold leading-snug text-[#151C50] sm:mt-10 sm:text-2xl">
+            Explore Our Product Categories
+          </h2>
+          <div className="mt-5 grid gap-6 md:grid-cols-2 lg:gap-8">
+            {hubCategories.map((category) => (
+              <article key={category.slug} className="flex flex-col overflow-hidden rounded-lg border border-[#E3E8F1] bg-white shadow-[0_8px_28px_rgba(21,28,80,0.06)]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#F3F3F3]">
+                  <Image
+                    src={category.image}
+                    alt={category.imageAlt}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1600px) 720px, (min-width: 768px) 48vw, 100vw"
+                    className={category.imageFit === "cover" ? "object-cover" : "object-contain"}
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7 lg:p-8">
+                  <h3 className="text-xl font-bold leading-snug text-[#151C50] sm:text-2xl">{category.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600">{category.description}</p>
+                  {category.types && (
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-600 marker:text-[#2E3887]">
+                      {category.types.map((type) => (
+                        <li key={type.name}>
+                          <strong className="font-semibold text-[#151C50]">{type.name}:</strong> {type.description}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="mt-5 rounded-md bg-[#F0F4FC] p-4 text-sm leading-relaxed text-slate-700 sm:text-base">{category.enquiry}</p>
+                  <div className="mt-auto pt-6">
+                    <Link href={`/products/${category.slug}`} className="inline-flex items-center gap-2 font-semibold text-[#151C50] transition-colors hover:text-[#2E3887] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#151C50]">
+                      {category.linkLabel}
+                      <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-10 text-center text-base text-slate-600 sm:text-lg">
+            Need items from more than one category? <Link href="/contact" className="font-semibold text-[#151C50] underline decoration-[#2E3887]/50 underline-offset-4">Request a Quote</Link> with your complete list.
+          </p>
         </div>
-
-        {/* Product Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {products.map((product) => (
-            <div key={product._id} className="rounded-xl overflow-hidden border border-gray-200 bg-white">
-              {/* Image */}
-              <div className="relative h-64 w-full bg-gray-100">
-                <Image
-                  src={urlFor(product.listingImage).width(600).height(400).url()}
-                  alt={product.title}
-                  width={500}
-                  height={500}
-                  className="object-cover w-full h-64"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="p-6 space-y-3">
-                <h3 className="text-lg font-bold" style={{ color: '#151C50' }}>
-                  {product.title}
-                </h3>
-                <Body className="text-gray-600 text-sm leading-relaxed">
-                  {product.listingDescription}
-                </Body>
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="flex items-center justify-center gap-2 w-full py-3 border border-gray-300 rounded-lg text-sm font-semibold transition-colors hover:bg-gray-50"
-                  style={{ color: '#151C50' }}
-                >
-                  EXPLORE
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/>
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
   );
 }
