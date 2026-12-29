@@ -24,6 +24,7 @@ export default function Footer() {
                 alt="SMB Fitting Industry logo"
                 width={240}
                 height={80}
+                unoptimized
                 className="h-20 w-auto"
               />
             </Link>

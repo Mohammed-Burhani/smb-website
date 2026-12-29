@@ -29,6 +29,7 @@ export default function Navbar() {
               alt="SMB Fitting Industry logo"
               width={240}
               height={80}
+              unoptimized
               priority
               className="h-20 w-auto"
             />
