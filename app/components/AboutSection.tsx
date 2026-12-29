@@ -12,6 +12,7 @@ export default function AboutSection() {
               src="/home/about.png"
               alt="Workers in safety vests beside stacked steel pipes"
               fill
+              unoptimized
               sizes="(min-width: 1600px) 680px, (min-width: 1024px) 45vw, 100vw"
               className="object-cover object-center"
             />

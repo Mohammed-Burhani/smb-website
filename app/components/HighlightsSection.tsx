@@ -37,7 +37,7 @@ export default function HighlightsSection() {
               className="flex gap-4 rounded-lg border border-[#E3E8F1] bg-white p-5 shadow-[0_8px_28px_rgba(21,28,80,0.08)] sm:flex-col sm:gap-0 sm:p-6"
             >
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-[#F0F4FC] sm:mb-5">
-                <Image src={highlight.icon} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+                <Image src={highlight.icon} alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" />
               </div>
               <div>
                 <h3 className="text-lg font-bold leading-snug text-[#151C50]">{highlight.title}</h3>
